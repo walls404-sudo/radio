@@ -22,11 +22,11 @@
       justify-content: center;
       font-family: 'Courier New', Courier, monospace;
       color: #c8b8a2;
-      padding: 20px;
+      padding: 14px;
       overflow-x: hidden;
     }
 
-    /* الغلاف العام للراديو */
+    /* Radio Stage */
     .radio-stage {
       position: relative;
       width: 100%;
@@ -34,7 +34,7 @@
       margin-top: 30px;
     }
 
-    /* الهوائي المعدني المائل */
+    /* Angled Metal Antenna */
     .antenna {
       position: absolute;
       top: -68px;
@@ -60,7 +60,7 @@
       background: #b8b2a6;
     }
 
-    /* جسم الراديو الخشبي العتيق الواقعي */
+    /* Vintage Wooden Radio Cabinet */
     .radio-cabinet {
       position: relative;
       z-index: 2;
@@ -75,48 +75,47 @@
         radial-gradient(circle at 30% 20%, #4d392a 0%, #2e2017 55%, #1a110b 100%);
       border: 5px solid #140d08;
       border-radius: 16px 16px 10px 10px;
-      padding: 20px 18px 22px;
+      padding: 18px 14px 20px;
       box-shadow:
         0 30px 60px rgba(0, 0, 0, 0.92),
         inset 0 2px 4px rgba(255, 224, 185, 0.15),
         inset 0 -10px 22px rgba(0, 0, 0, 0.85);
     }
 
-    /* إطار واجهة الراديو */
     .bezel {
       background: #17120e;
       border: 3px solid #3d2e22;
       border-radius: 10px;
-      padding: 14px;
+      padding: 12px 10px;
       box-shadow:
         inset 0 4px 14px rgba(0, 0, 0, 0.95),
         0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    /* القسم العلوي: المفاتيح + زجاج الترددات */
+    /* Upper Control Deck */
     .upper-deck {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
       padding-bottom: 14px;
       border-bottom: 4px solid #2b2018;
       position: relative;
     }
 
-    /* المفاتيح الدوارة الواقعية */
+    /* Rotary Knobs */
     .knob-unit {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      width: 64px;
+      gap: 5px;
+      width: 54px;
       flex-shrink: 0;
     }
 
     .knob-ring {
-      width: 58px;
-      height: 58px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       background: radial-gradient(circle, #2b241e 55%, #0f0c0a 100%);
       border: 2px solid #594b3e;
@@ -127,8 +126,8 @@
     }
 
     .knob {
-      width: 46px;
-      height: 46px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background:
         repeating-conic-gradient(
@@ -149,25 +148,23 @@
       transform: scale(0.94);
     }
 
-    /* مؤشر العجلة اليمنى */
     .knob-tune::before {
       content: "";
       position: absolute;
       top: 4px;
       left: 50%;
       transform: translateX(-50%);
-      width: 4px;
-      height: 14px;
+      width: 3px;
+      height: 12px;
       background: #e3be8a;
       border-radius: 2px;
       box-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
     }
 
-    /* زر التثبيت الأيسر */
     .knob-set::before {
       content: "";
       position: absolute;
-      inset: 11px;
+      inset: 9px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 35%, #5c4f42, #211c17);
       border: 1px solid #8a7866;
@@ -175,31 +172,32 @@
 
     .knob-caption {
       font-size: 9px;
-      letter-spacing: 1.5px;
+      letter-spacing: 1px;
       color: #8f7e6c;
       font-weight: bold;
     }
 
-    /* شاشة زجاج الترددات */
+    /* Frequency Glass Window */
     .dial-glass {
       flex: 1;
-      height: 102px;
+      min-width: 0;
+      height: 100px;
       background:
         radial-gradient(ellipse at center, #3b2b16 0%, #1f160b 85%, #120c06 100%);
       border: 3px solid #4d3d30;
       border-radius: 5px;
       position: relative;
       overflow: hidden;
-      padding: 7px 8px;
+      padding: 6px 6px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      cursor: pointer;
       box-shadow:
         inset 0 0 26px rgba(255, 174, 66, 0.22),
         inset 0 2px 10px rgba(0, 0, 0, 0.9);
     }
 
-    /* لمعة الزجاج القديم والغبار */
     .dial-glass::after {
       content: "";
       position: absolute;
@@ -216,7 +214,7 @@
     .freq-bands {
       display: flex;
       justify-content: space-between;
-      font-size: 8px;
+      font-size: 7px;
       color: rgba(235, 196, 138, 0.6);
       border-bottom: 1px solid rgba(235, 196, 138, 0.22);
       padding-bottom: 2px;
@@ -230,7 +228,7 @@
       margin-top: 1px;
     }
 
-    /* الإبرة الحمراء */
+    /* Red Tuner Needle */
     .tuner-needle {
       position: absolute;
       top: 0;
@@ -244,26 +242,42 @@
       z-index: 3;
     }
 
-    /* خانات الأرقام */
+    /* Needle flutter animation when touched */
+    .tuner-needle.flutter {
+      animation: needleJitter 0.35s ease-in-out;
+    }
+
+    @keyframes needleJitter {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-4px); }
+      40% { transform: translateX(4px); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(2px); }
+    }
+
+    /* 7 Responsive Digit Slots (Fits both Mobile & Desktop) */
     .digits-row {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
+      width: 100%;
       z-index: 2;
       margin: auto 0;
     }
 
     .digit-box {
-      width: 22px;
-      height: 34px;
-      background: rgba(12, 9, 6, 0.75);
+      flex: 1;
+      min-width: 0;
+      max-width: 24px;
+      height: 32px;
+      background: rgba(12, 9, 6, 0.78);
       border: 1px solid rgba(235, 196, 138, 0.28);
       border-radius: 3px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: 15px;
       font-weight: bold;
       color: #7d674d;
       transition: all 0.2s ease;
@@ -272,8 +286,8 @@
     .digit-box.current {
       border-color: #ffb84d;
       color: #ffd28a;
-      box-shadow: 0 0 10px rgba(255, 184, 77, 0.45);
-      transform: scale(1.07);
+      box-shadow: 0 0 8px rgba(255, 184, 77, 0.45);
+      transform: scale(1.06);
     }
 
     .digit-box.saved {
@@ -281,11 +295,11 @@
       border-color: rgba(242, 204, 160, 0.55);
     }
 
-    /* ظهور كلمة TCAs */
+    /* TCAs Unlock Output */
     .tcas-output {
-      font-size: 31px;
+      font-size: 28px;
       font-weight: bold;
-      letter-spacing: 6px;
+      letter-spacing: 5px;
       color: #ffe3ad;
       text-shadow:
         0 0 10px #ff9d1c,
@@ -303,12 +317,12 @@
     .dial-bottom {
       display: flex;
       justify-content: space-between;
-      font-size: 8px;
+      font-size: 7px;
       color: rgba(235, 196, 138, 0.45);
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
     }
 
-    /* شبكة السماعة القماشية المهترئة */
+    /* Woven Speaker Grille */
     .speaker-cloth {
       margin-top: 14px;
       height: 165px;
@@ -336,7 +350,6 @@
       overflow: hidden;
     }
 
-    /* شق صغير في قماش السماعة يخرج منه العنكبوت */
     .cloth-tear {
       position: absolute;
       top: 46%;
@@ -349,7 +362,7 @@
       box-shadow: 0 0 6px rgba(0, 0, 0, 0.95);
     }
 
-    /* العنكبوت الواقعي المتحرك */
+    /* Crawling Spider */
     .spider {
       position: absolute;
       top: 46%;
@@ -379,7 +392,6 @@
         transform: translate(55px, -35px) scale(1) rotate(85deg);
       }
       45% {
-        /* يتوقف لحظة على جسم الراديو */
         transform: translate(95px, -28px) scale(1.05) rotate(110deg);
       }
       62% {
@@ -395,7 +407,6 @@
       }
     }
 
-    /* اهتزاز الأرجل أثناء المشي */
     .spider.crawl svg {
       animation: legWiggle 0.14s infinite alternate;
     }
@@ -405,7 +416,7 @@
       100% { transform: rotate(4deg) scaleX(0.97); }
     }
 
-    /* أرجل الراديو الخشبية السفلية */
+    /* Wooden Feet */
     .radio-feet {
       display: flex;
       justify-content: space-between;
@@ -434,11 +445,42 @@
     .readout-bar {
       margin-top: 16px;
       font-size: 11px;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
       color: #827260;
       text-align: center;
       text-transform: uppercase;
       min-height: 16px;
+    }
+
+    /* Extra compact adjustments for narrow mobile screens */
+    @media (max-width: 420px) {
+      .radio-cabinet {
+        padding: 14px 8px 16px;
+      }
+      .bezel {
+        padding: 10px 6px;
+      }
+      .upper-deck {
+        gap: 5px;
+      }
+      .knob-unit {
+        width: 44px;
+      }
+      .knob-ring {
+        width: 42px;
+        height: 42px;
+      }
+      .knob {
+        width: 34px;
+        height: 34px;
+      }
+      .digits-row {
+        gap: 2px;
+      }
+      .digit-box {
+        height: 28px;
+        font-size: 13px;
+      }
     }
   </style>
 </head>
@@ -459,7 +501,7 @@
           </div>
 
           <!-- Frequency Glass Window -->
-          <div class="dial-glass">
+          <div class="dial-glass" id="dialGlass">
             <div class="tuner-needle" id="needle"></div>
             <div>
               <div class="freq-bands">
@@ -497,7 +539,6 @@
       <!-- Spider emerging on first press -->
       <div class="spider" id="spider">
         <svg viewBox="0 0 64 64" width="34" height="34">
-          <!-- Legs -->
           <g stroke="#120e0b" stroke-width="2.4" fill="none" stroke-linecap="round">
             <path d="M26 28 L14 16 L6 22" />
             <path d="M25 31 L10 28 L3 36" />
@@ -508,10 +549,8 @@
             <path d="M38 35 L53 40 L59 49" />
             <path d="M36 38 L47 50 L51 59" />
           </g>
-          <!-- Abdomen & Cephalothorax -->
           <ellipse cx="32" cy="39" rx="6.5" ry="8.5" fill="#17120e" />
           <circle cx="32" cy="28" r="4.5" fill="#1f1813" />
-          <!-- Tiny dark eyes -->
           <circle cx="30.5" cy="24.5" r="0.9" fill="#5e2a1e" />
           <circle cx="33.5" cy="24.5" r="0.9" fill="#5e2a1e" />
         </svg>
@@ -540,6 +579,7 @@
     const tuneBtn = document.getElementById("tuneBtn");
     const setBtn = document.getElementById("setBtn");
     const needle = document.getElementById("needle");
+    const dialGlass = document.getElementById("dialGlass");
     const radioCabinet = document.getElementById("radioCabinet");
     const readoutBar = document.getElementById("readoutBar");
     const spider = document.getElementById("spider");
@@ -558,6 +598,66 @@
       gain.connect(audioCtx.destination);
       osc.start();
       osc.stop(audioCtx.currentTime + duration);
+    }
+
+    // Analog radio static + oscillating frequency sweep sound
+    function playStaticFlutter(basePitch = 520) {
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const duration = 0.24;
+
+      // 1. White noise burst for radio static crackle
+      const bufferSize = Math.floor(audioCtx.sampleRate * duration);
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        output[i] = (Math.random() * 2 - 1) * Math.sin((i / bufferSize) * Math.PI);
+      }
+
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = noiseBuffer;
+
+      const bandpass = audioCtx.createBiquadFilter();
+      bandpass.type = "bandpass";
+      bandpass.frequency.setValueAtTime(1400, now);
+      bandpass.Q.setValueAtTime(3.2, now);
+
+      const noiseGain = audioCtx.createGain();
+      noiseGain.gain.setValueAtTime(0.08, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+      noise.connect(bandpass);
+      bandpass.connect(noiseGain);
+      noiseGain.connect(audioCtx.destination);
+      noise.start(now);
+
+      // 2. Oscillating carrier wave whistle (frequency flutter)
+      const osc = audioCtx.createOscillator();
+      const lfo = audioCtx.createOscillator();
+      const lfoGain = audioCtx.createGain();
+      const oscGain = audioCtx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(basePitch, now);
+      osc.frequency.exponentialRampToValueAtTime(basePitch * 1.35, now + duration * 0.5);
+      osc.frequency.exponentialRampToValueAtTime(basePitch * 0.85, now + duration);
+
+      lfo.type = "sine";
+      lfo.frequency.setValueAtTime(28, now);
+      lfoGain.gain.setValueAtTime(45, now);
+
+      oscGain.gain.setValueAtTime(0.035, now);
+      oscGain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc.frequency);
+      osc.connect(oscGain);
+      oscGain.connect(audioCtx.destination);
+
+      lfo.start(now);
+      osc.start(now);
+      lfo.stop(now + duration);
+      osc.stop(now + duration);
     }
 
     function releaseSpiderOnce() {
@@ -595,7 +695,15 @@
       needle.style.left = `${pos}%`;
     }
 
-    // Right knob: rotate 0-9
+    // Touching the frequency dial / indicator needle produces static oscillation
+    dialGlass.addEventListener("click", () => {
+      playStaticFlutter(460 + dialValue * 45);
+      needle.classList.remove("flutter");
+      void needle.offsetWidth;
+      needle.classList.add("flutter");
+    });
+
+    // Right knob: rotate 0-9 + frequency static flutter
     tuneBtn.addEventListener("click", () => {
       releaseSpiderOnce();
       if (solved) return;
@@ -603,7 +711,7 @@
       dialValue = (dialValue + 1) % 10;
       wheelAngle += 36;
       tuneBtn.style.transform = `rotate(${wheelAngle}deg)`;
-      playSound(210 + dialValue * 24, 0.055, "triangle", 0.05);
+      playStaticFlutter(380 + dialValue * 42);
       updateDial();
     });
 
