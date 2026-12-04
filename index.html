@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analog Radio Receiver</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 40%, #2c251e 0%, #14100d 75%, #080605 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Courier New', Courier, monospace;
+      color: #c8b8a2;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    /* الغلاف العام للراديو */
+    .radio-stage {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      margin-top: 30px;
+    }
+
+    /* الهوائي المعدني المائل */
+    .antenna {
+      position: absolute;
+      top: -68px;
+      right: 95px;
+      width: 4px;
+      height: 85px;
+      background: linear-gradient(90deg, #59554f, #d1ccc2 45%, #3d3a36);
+      transform: rotate(-38deg);
+      transform-origin: bottom center;
+      border-radius: 3px;
+      box-shadow: -4px 4px 8px rgba(0, 0, 0, 0.7);
+      z-index: 0;
+    }
+
+    .antenna::after {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: -2px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #b8b2a6;
+    }
+
+    /* جسم الراديو الخشبي العتيق الواقعي */
+    .radio-cabinet {
+      position: relative;
+      z-index: 2;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.14) 0px,
+          rgba(0, 0, 0, 0.14) 2px,
+          transparent 2px,
+          transparent 9px
+        ),
+        radial-gradient(circle at 30% 20%, #4d392a 0%, #2e2017 55%, #1a110b 100%);
+      border: 5px solid #140d08;
+      border-radius: 16px 16px 10px 10px;
+      padding: 20px 18px 22px;
+      box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.92),
+        inset 0 2px 4px rgba(255, 224, 185, 0.15),
+        inset 0 -10px 22px rgba(0, 0, 0, 0.85);
+    }
+
+    /* إطار واجهة الراديو */
+    .bezel {
+      background: #17120e;
+      border: 3px solid #3d2e22;
+      border-radius: 10px;
+      padding: 14px;
+      box-shadow:
+        inset 0 4px 14px rgba(0, 0, 0, 0.95),
+        0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* القسم العلوي: المفاتيح + زجاج الترددات */
+    .upper-deck {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 4px solid #2b2018;
+      position: relative;
+    }
+
+    /* المفاتيح الدوارة الواقعية */
+    .knob-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 64px;
+      flex-shrink: 0;
+    }
+
+    .knob-ring {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #2b241e 55%, #0f0c0a 100%);
+      border: 2px solid #594b3e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    .knob {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background:
+        repeating-conic-gradient(
+          from 0deg,
+          #2e2823 0deg 10deg,
+          #1a1613 10deg 20deg
+        );
+      border: 2px solid #756556;
+      box-shadow:
+        inset 0 3px 6px rgba(255, 255, 255, 0.16),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.9);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.18s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .knob:active {
+      transform: scale(0.94);
+    }
+
+    /* مؤشر العجلة اليمنى */
+    .knob-tune::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 14px;
+      background: #e3be8a;
+      border-radius: 2px;
+      box-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+    }
+
+    /* زر التثبيت الأيسر */
+    .knob-set::before {
+      content: "";
+      position: absolute;
+      inset: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #5c4f42, #211c17);
+      border: 1px solid #8a7866;
+    }
+
+    .knob-caption {
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      color: #8f7e6c;
+      font-weight: bold;
+    }
+
+    /* شاشة زجاج الترددات */
+    .dial-glass {
+      flex: 1;
+      height: 102px;
+      background:
+        radial-gradient(ellipse at center, #3b2b16 0%, #1f160b 85%, #120c06 100%);
+      border: 3px solid #4d3d30;
+      border-radius: 5px;
+      position: relative;
+      overflow: hidden;
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow:
+        inset 0 0 26px rgba(255, 174, 66, 0.22),
+        inset 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    /* لمعة الزجاج القديم والغبار */
+    .dial-glass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0.08) 0%,
+        rgba(255, 255, 255, 0.01) 40%,
+        transparent 60%
+      );
+      pointer-events: none;
+    }
+
+    .freq-bands {
+      display: flex;
+      justify-content: space-between;
+      font-size: 8px;
+      color: rgba(235, 196, 138, 0.6);
+      border-bottom: 1px solid rgba(235, 196, 138, 0.22);
+      padding-bottom: 2px;
+    }
+
+    .freq-submarks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 7px;
+      color: rgba(235, 196, 138, 0.35);
+      margin-top: 1px;
+    }
+
+    /* الإبرة الحمراء */
+    .tuner-needle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 12%;
+      width: 2px;
+      background: #cf3e25;
+      box-shadow: 0 0 8px #ff5133;
+      transition: left 0.25s ease-out;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* خانات الأرقام */
+    .digits-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      z-index: 2;
+      margin: auto 0;
+    }
+
+    .digit-box {
+      width: 22px;
+      height: 34px;
+      background: rgba(12, 9, 6, 0.75);
+      border: 1px solid rgba(235, 196, 138, 0.28);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: bold;
+      color: #7d674d;
+      transition: all 0.2s ease;
+    }
+
+    .digit-box.current {
+      border-color: #ffb84d;
+      color: #ffd28a;
+      box-shadow: 0 0 10px rgba(255, 184, 77, 0.45);
+      transform: scale(1.07);
+    }
+
+    .digit-box.saved {
+      color: #f2cca0;
+      border-color: rgba(242, 204, 160, 0.55);
+    }
+
+    /* ظهور كلمة TCAs */
+    .tcas-output {
+      font-size: 31px;
+      font-weight: bold;
+      letter-spacing: 6px;
+      color: #ffe3ad;
+      text-shadow:
+        0 0 10px #ff9d1c,
+        0 0 24px #ff6a00;
+      animation: tubeGlow 1.6s infinite alternate;
+    }
+
+    @keyframes tubeGlow {
+      0%, 100% { opacity: 1; }
+      48% { opacity: 0.9; }
+      52% { opacity: 0.72; }
+      56% { opacity: 0.96; }
+    }
+
+    .dial-bottom {
+      display: flex;
+      justify-content: space-between;
+      font-size: 8px;
+      color: rgba(235, 196, 138, 0.45);
+      letter-spacing: 1px;
+    }
+
+    /* شبكة السماعة القماشية المهترئة */
+    .speaker-cloth {
+      margin-top: 14px;
+      height: 165px;
+      border-radius: 6px;
+      border: 3px solid #291f17;
+      background-color: #6b5b47;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(28, 22, 16, 0.5) 0px,
+          rgba(28, 22, 16, 0.5) 2px,
+          transparent 2px,
+          transparent 4px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(28, 22, 16, 0.5) 0px,
+          rgba(28, 22, 16, 0.5) 2px,
+          transparent 2px,
+          transparent 4px
+        ),
+        radial-gradient(circle at 52% 55%, rgba(20, 15, 10, 0.45) 10%, rgba(15, 11, 8, 0.82) 95%);
+      box-shadow: inset 0 8px 22px rgba(0, 0, 0, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* شق صغير في قماش السماعة يخرج منه العنكبوت */
+    .cloth-tear {
+      position: absolute;
+      top: 46%;
+      left: 24%;
+      width: 26px;
+      height: 12px;
+      background: #0d0a07;
+      border-radius: 50%;
+      transform: rotate(-18deg);
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.95);
+    }
+
+    /* العنكبوت الواقعي المتحرك */
+    .spider {
+      position: absolute;
+      top: 46%;
+      left: 24%;
+      width: 34px;
+      height: 34px;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 20;
+      filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.85));
+    }
+
+    .spider.crawl {
+      animation: spiderEscape 3.6s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+
+    @keyframes spiderEscape {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.3) rotate(40deg);
+      }
+      12% {
+        opacity: 1;
+        transform: translate(12px, -14px) scale(0.85) rotate(65deg);
+      }
+      28% {
+        transform: translate(55px, -35px) scale(1) rotate(85deg);
+      }
+      45% {
+        /* يتوقف لحظة على جسم الراديو */
+        transform: translate(95px, -28px) scale(1.05) rotate(110deg);
+      }
+      62% {
+        transform: translate(155px, 15px) scale(1.05) rotate(145deg);
+      }
+      82% {
+        opacity: 1;
+        transform: translate(230px, 95px) scale(1) rotate(160deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(290px, 190px) scale(0.9) rotate(170deg);
+      }
+    }
+
+    /* اهتزاز الأرجل أثناء المشي */
+    .spider.crawl svg {
+      animation: legWiggle 0.14s infinite alternate;
+    }
+
+    @keyframes legWiggle {
+      0% { transform: rotate(-4deg) scaleX(1.03); }
+      100% { transform: rotate(4deg) scaleX(0.97); }
+    }
+
+    /* أرجل الراديو الخشبية السفلية */
+    .radio-feet {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 36px;
+    }
+
+    .foot {
+      width: 44px;
+      height: 10px;
+      background: #140d08;
+      border-radius: 0 0 6px 6px;
+      box-shadow: 0 6px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .shake {
+      animation: cabinetShake 0.4s ease;
+    }
+
+    @keyframes cabinetShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    .readout-bar {
+      margin-top: 16px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #827260;
+      text-align: center;
+      text-transform: uppercase;
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="radio-stage">
+    <div class="antenna"></div>
+
+    <div class="radio-cabinet" id="radioCabinet">
+      <div class="bezel">
+        <div class="upper-deck">
+          <!-- Left Knob: Lock / Set Digit -->
+          <div class="knob-unit">
+            <div class="knob-ring">
+              <div class="knob knob-set" id="setBtn" title="Set"></div>
+            </div>
+            <span class="knob-caption">SET</span>
+          </div>
+
+          <!-- Frequency Glass Window -->
+          <div class="dial-glass">
+            <div class="tuner-needle" id="needle"></div>
+            <div>
+              <div class="freq-bands">
+                <span>540</span><span>650</span><span>800</span><span>1000</span><span>1300</span><span>1600</span>
+              </div>
+              <div class="freq-submarks">
+                <span>|</span><span>|</span><span>|</span><span>|</span><span>|</span><span>|</span><span>|</span><span>|</span><span>|</span>
+              </div>
+            </div>
+
+            <div class="digits-row" id="digitsRow"></div>
+
+            <div class="dial-bottom">
+              <span>AM</span>
+              <span>SHORTWAVE</span>
+              <span>kHz</span>
+            </div>
+          </div>
+
+          <!-- Right Knob: Rotate 0-9 -->
+          <div class="knob-unit">
+            <div class="knob-ring">
+              <div class="knob knob-tune" id="tuneBtn" title="Tune"></div>
+            </div>
+            <span class="knob-caption">TUNE</span>
+          </div>
+        </div>
+
+        <!-- Woven Speaker Grille -->
+        <div class="speaker-cloth">
+          <div class="cloth-tear"></div>
+        </div>
+      </div>
+
+      <!-- Spider emerging on first press -->
+      <div class="spider" id="spider">
+        <svg viewBox="0 0 64 64" width="34" height="34">
+          <!-- Legs -->
+          <g stroke="#120e0b" stroke-width="2.4" fill="none" stroke-linecap="round">
+            <path d="M26 28 L14 16 L6 22" />
+            <path d="M25 31 L10 28 L3 36" />
+            <path d="M26 35 L11 40 L5 49" />
+            <path d="M28 38 L17 50 L13 59" />
+            <path d="M38 28 L50 16 L58 22" />
+            <path d="M39 31 L54 28 L61 36" />
+            <path d="M38 35 L53 40 L59 49" />
+            <path d="M36 38 L47 50 L51 59" />
+          </g>
+          <!-- Abdomen & Cephalothorax -->
+          <ellipse cx="32" cy="39" rx="6.5" ry="8.5" fill="#17120e" />
+          <circle cx="32" cy="28" r="4.5" fill="#1f1813" />
+          <!-- Tiny dark eyes -->
+          <circle cx="30.5" cy="24.5" r="0.9" fill="#5e2a1e" />
+          <circle cx="33.5" cy="24.5" r="0.9" fill="#5e2a1e" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="radio-feet">
+      <div class="foot"></div>
+      <div class="foot"></div>
+    </div>
+  </div>
+
+  <div class="readout-bar" id="readoutBar">TUNING DIAL [0-9] &bull; PRESS SET</div>
+
+  <script>
+    const TARGET_FREQ = "5550149";
+
+    let activeSlot = 0;
+    let dialValue = 0;
+    let wheelAngle = 0;
+    let entered = Array(TARGET_FREQ.length).fill(null);
+    let solved = false;
+    let spiderTriggered = false;
+
+    const digitsRow = document.getElementById("digitsRow");
+    const tuneBtn = document.getElementById("tuneBtn");
+    const setBtn = document.getElementById("setBtn");
+    const needle = document.getElementById("needle");
+    const radioCabinet = document.getElementById("radioCabinet");
+    const readoutBar = document.getElementById("readoutBar");
+    const spider = document.getElementById("spider");
+
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playSound(freq, duration, type = "sine", vol = 0.06) {
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function releaseSpiderOnce() {
+      if (spiderTriggered) return;
+      spiderTriggered = true;
+      spider.classList.add("crawl");
+    }
+
+    function updateDial() {
+      if (solved) {
+        digitsRow.innerHTML = `<div class="tcas-output">TCAs</div>`;
+        needle.style.left = "50%";
+        readoutBar.textContent = "FREQUENCY LOCKED";
+        return;
+      }
+
+      digitsRow.innerHTML = "";
+      for (let i = 0; i < TARGET_FREQ.length; i++) {
+        const box = document.createElement("div");
+        box.className = "digit-box";
+
+        if (i < activeSlot) {
+          box.classList.add("saved");
+          box.textContent = entered[i];
+        } else if (i === activeSlot) {
+          box.classList.add("current");
+          box.textContent = dialValue;
+        } else {
+          box.textContent = "-";
+        }
+        digitsRow.appendChild(box);
+      }
+
+      const pos = 12 + (dialValue / 9) * 76;
+      needle.style.left = `${pos}%`;
+    }
+
+    // Right knob: rotate 0-9
+    tuneBtn.addEventListener("click", () => {
+      releaseSpiderOnce();
+      if (solved) return;
+
+      dialValue = (dialValue + 1) % 10;
+      wheelAngle += 36;
+      tuneBtn.style.transform = `rotate(${wheelAngle}deg)`;
+      playSound(210 + dialValue * 24, 0.055, "triangle", 0.05);
+      updateDial();
+    });
+
+    // Left button: lock current digit and move to next
+    setBtn.addEventListener("click", () => {
+      releaseSpiderOnce();
+      if (solved) return;
+
+      entered[activeSlot] = dialValue;
+      playSound(500, 0.09, "sine", 0.07);
+      activeSlot++;
+
+      if (activeSlot < TARGET_FREQ.length) {
+        dialValue = 0;
+        updateDial();
+      } else {
+        const result = entered.join("");
+        if (result === TARGET_FREQ) {
+          solved = true;
+          playSound(440, 0.14, "sine", 0.08);
+          setTimeout(() => playSound(660, 0.35, "sine", 0.09), 130);
+          updateDial();
+        } else {
+          radioCabinet.classList.add("shake");
+          readoutBar.textContent = "STATIC NOISE... TRY AGAIN";
+          playSound(105, 0.35, "sawtooth", 0.07);
+
+          setTimeout(() => {
+            radioCabinet.classList.remove("shake");
+            activeSlot = 0;
+            dialValue = 0;
+            entered = Array(TARGET_FREQ.length).fill(null);
+            readoutBar.textContent = "TUNING DIAL [0-9] • PRESS SET";
+            updateDial();
+          }, 750);
+        }
+      }
+    });
+
+    updateDial();
+  </script>
+</body>
+</html>
